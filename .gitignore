@@ -71,3 +71,6 @@ Session.vim
 .cache/
 dist/
 build/
+
+# Worktrunk worktrees
+.worktrees/

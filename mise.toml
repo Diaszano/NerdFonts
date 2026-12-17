@@ -1,0 +1,15 @@
+[tools]
+shellcheck = "0.12.0" # also used by actionlint on the workflow scripts
+shfmt = "3.15.0"
+actionlint = "1.7.12"
+
+# The Makefile stays the single place for the commands; `make lint` also checks the format with shfmt.
+[tasks.lint]
+run = ["make lint", "actionlint"]
+
+[tasks.test]
+run = "make test"
+
+# .github/workflows/ci.yml runs this same task.
+[tasks.ci]
+depends = ["lint", "test"]
